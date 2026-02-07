@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Walentynki</title>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background-color: pink;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+  }
+
+  h1 {
+    margin-bottom: 40px;
+    text-align: center;
+    font-size: 32px;
+  }
+
+  .buttons {
+    display: flex;
+    gap: 20px;
+  }
+
+  button {
+    padding: 15px 30px;
+    font-size: 18px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.2s;
+  }
+
+  #yes {
+    background-color: #ff69b4;
+    color: white;
+  }
+
+  #no {
+    background-color: white;
+    color: #ff1493;
+  }
+
+  #message {
+    margin-top: 40px;
+    font-size: 26px;
+    font-weight: bold;
+    color: white;
+    text-align: center;
+  }
+
+  #counter {
+    margin-top: 20px;
+    font-size: 18px;
+    color: white;
+  }
+
+  .heart {
+    position: absolute;
+    font-size: 24px;
+    animation: fall 3s linear forwards;
+  }
+
+  @keyframes fall {
+    0% { transform: translateY(-50px); opacity: 1; }
+    100% { transform: translateY(100vh); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<h1>Czy zostaniesz moją walentynką?</h1>
+
+<div class="buttons">
+  <button id="yes">Tak</button>
+  <button id="no">Nie</button>
+</div>
+
+<div id="counter">Nieudane próby: 0</div>
+<div id="message"></div>
+
+<script>
+let noButton = document.getElementById('no');
+let yesButton = document.getElementById('yes');
+let counterDisplay = document.getElementById('counter');
+let message = document.getElementById('message');
+let attempts = 0;
+
+// Uciekający przycisk "Nie"
+noButton.addEventListener('mouseenter', () => {
+    const x = Math.random() * (window.innerWidth - noButton.offsetWidth);
+    const y = Math.random() * (window.innerHeight - noButton.offsetHeight);
+
+    noButton.style.position = 'absolute';
+    noButton.style.left = x + 'px';
+    noButton.style.top = y + 'px';
+
+    attempts++;
+    counterDisplay.textContent = "Nieudane próby: " + attempts;
+});
+
+// Kliknięcie "Tak"
+yesButton.addEventListener('click', () => {
+    message.textContent = "Wiedziałam, że nie masz wyboru ❤️";
+    createHearts(35);
+});
+
+// Spadające serduszka
+function createHearts(number) {
+    for (let i = 0; i < number; i++) {
+        let heart = document.createElement('div');
+        heart.classList.add('heart');
+        heart.textContent = '❤️';
+        heart.style.left = Math.random() * window.innerWidth + 'px';
+        heart.style.animationDuration = (2 + Math.random() * 2) + 's';
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 3000);
+    }
+}
+</script>
+
+</body>
+</html>
+
